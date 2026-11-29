@@ -413,6 +413,11 @@ el apartado 2.1.
 **5. Guárdala como alerta** con el formulario del apartado 2, o copia una
 stanza parecida del `savedsearches.conf` de este repo y cámbiale la búsqueda:
 es más rápido y ya lleva la ventana, el silenciado y la severidad puestos.
+Empieza la búsqueda por la macro del índice (`macros.conf`: `idx_linux`,
+`idx_windows`, `idx_red`, `idx_vpn`…) y no por `index=*`: lees solo lo que
+toca y, si mañana cambias de índice, se cambia en un sitio. Las reglas
+`DET-LNX`, `DET-WIN`, `DET-NET` y `DET-CLD` ya vienen así: al activarlas, lo
+primero es apuntar su macro a tus índices.
 
 **6. Demuestra que salta.** Una regla que nunca has visto disparar no es una
 regla, es una intención. Provoca el evento a propósito —un `ssh` fallido, un

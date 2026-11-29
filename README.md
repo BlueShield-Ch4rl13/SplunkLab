@@ -97,7 +97,8 @@ y se cargan solas al arrancar Splunk. Agrupadas por **tipo de dispositivo**:
 | `DET-CLD-*` | 2 | desactivadas | `docker:daemon` o auditd |
 
 Las diez desactivadas traen la búsqueda escrita y `disabled = 1`: el día que
-conectes esa fuente, le quitas el `disabled` y ya tienes la detección. Cada una
+conectes esa fuente, apuntas su macro de `macros.conf` a tu índice, le quitas el
+`disabled` y ya tienes la detección. Cada una
 dice en su comentario qué sourcetype espera.
 
 Las cuatro de la familia **SIEM** son las que más se agradecen y las que más se
@@ -123,6 +124,7 @@ make alertas                                  # qué ha disparado en 24 h
 | `splunk/apps/mi_indice/default/inputs.conf` | El token de HEC: la puerta por la que entran los logs |
 | `splunk/apps/mi_indice/default/props.conf` | Cómo se leen esos logs, y los campos calculados que usan las reglas (`ip_cliente`, `resultado`, `tipo`) |
 | `splunk/apps/mi_indice/default/savedsearches.conf` | **Las 21 reglas de detección** |
+| `splunk/apps/mi_indice/default/macros.conf` | **Dónde están los datos de cada fuente** (`idx_linux`, `idx_windows`, `idx_vpn`…): las reglas que se activan con una fuente nueva empiezan por esa macro; apúntala a tus índices |
 | `splunk/apps/mi_indice/metadata/default.meta` | Permisos y propietario: quién ve las reglas y con qué permisos las ejecuta el planificador |
 | `uf/apps/mi_uf/default/` | Configuración del Universal Forwarder (solo vía B) |
 | `nginx/nginx.conf` | El servicio de ejemplo: escribe JSON, tiene un `/login` que devuelve 401 y un 404 para todo lo que no existe |
