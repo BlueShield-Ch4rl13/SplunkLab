@@ -227,6 +227,10 @@ conocidos.
 En cada cambio, la CI valida los dos `docker-compose` con secretos de ejemplo,
 pasa `shellcheck` a los scripts y `ruff` al Python (`.github/workflows/ci.yml`).
 
+## Cómo está hecho
+
+El código de este proyecto está escrito con ayuda de IA (Claude); desde octubre de 2026 los commits lo indican con `Co-Authored-By`. Las decisiones de diseño y su validación son responsabilidad mía.
+
 ## Licencia
 
 MIT — ver [`LICENSE`](LICENSE).
